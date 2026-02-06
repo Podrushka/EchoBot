@@ -276,3 +276,21 @@ EchoBot uses a unified media structure to simplify content management. All media
 -   **OBS Connection Failed**: Ensure OBS is running and your WebSocket settings are correct.
 -   **Container Can't Write Files**: Check that the `{PROJECT_ROOT}/app/media` directory has the correct permissions.
 -   **Path Conversion Not Working**: Verify that `MEDIA_HOST_DIR` and `MEDIA_CONTAINER_DIR` are set correctly in your `.env` file.
+
+---
+
+## ⚙️ Common Setup Mistakes (Helpful Tips)
+
+Many users face issues during initial setup. Here are some common pitfalls:
+
+- Make sure `MEDIA_HOST_DIR` is an **absolute path**, not relative.
+- Ensure OBS WebSocket server is **enabled** and password matches `.env`.
+- Always activate the virtual environment before running services:
+```bash
+  source .venv/bin/activate
+```
+  If Docker volumes don't update, try:
+```bash
+docker-compose down -v && docker-compose up --build
+```
+---
